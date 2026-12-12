@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Rental Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            padding: 22px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #dceeff, #ffffff);
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            color: #123456;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #123456;
+            color: white;
+            padding: 14px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 17px;
+        }
+
+        .button:hover {
+            background: #2465a0;
+        }
+
+        .features {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .features h2 {
+            color: #123456;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #cccccc;
+        }
+
+        .card h3 {
+            color: #123456;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #123456;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DriveEasy Rentals</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#features">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Find Your Perfect Ride!</h2>
+    <p>Affordable, comfortable and reliable vehicle rental services.</p>
+    <a href="#features" class="button">Explore Our Services</a>
+</section>
+
+<section class="features" id="features">
+    <h2>Why Choose Us?</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Wide Vehicle Choices</h3>
+            <p>Choose from a variety of vehicles according to your needs.</p>
+        </div>
+
+        <div class="card">
+            <h3>Affordable Prices</h3>
+            <p>Enjoy transparent rental prices with no hidden charges.</p>
+        </div>
+
+        <div class="card">
+            <h3>Easy Booking</h3>
+            <p>Book your preferred vehicle through a simple process.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <p>© 2026 DriveEasy Rentals | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

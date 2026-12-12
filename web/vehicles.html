@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Vehicles - DriveEasy Rentals</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        h2 {
+            text-align: center;
+            color: #123456;
+            margin: 35px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .vehicle {
+            background: white;
+            width: 260px;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        .vehicle .icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .vehicle h3 {
+            color: #123456;
+            margin-bottom: 12px;
+        }
+
+        .vehicle p {
+            margin: 10px;
+        }
+
+        button {
+            background: #123456;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #2465a0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white; margin:0;">DriveEasy Rentals</h2>
+    <a href="index.html">Home</a>
+</header>
+
+<h2>Our Available Vehicles</h2>
+
+<div class="container">
+
+    <div class="vehicle">
+        <div class="icon">🚗</div>
+        <h3>Maruti Swift</h3>
+        <p>Type: Hatchback</p>
+        <p>Number: KA01AB1234</p>
+        <p>Rent: ₹1500/day</p>
+        <button onclick="bookVehicle('Maruti Swift',1500)">Book Now</button>
+    </div>
+
+    <div class="vehicle">
+        <div class="icon">🚙</div>
+        <h3>Hyundai i20</h3>
+        <p>Type: Hatchback</p>
+        <p>Number: KA02CD5678</p>
+        <p>Rent: ₹1800/day</p>
+        <button onclick="bookVehicle('Hyundai i20',1800)">Book Now</button>
+    </div>
+
+    <div class="vehicle">
+        <div class="icon">🚘</div>
+        <h3>Honda City</h3>
+        <p>Type: Sedan</p>
+        <p>Number: KA03EF9012</p>
+        <p>Rent: ₹2500/day</p>
+        <button onclick="bookVehicle('Honda City',2500)">Book Now</button>
+    </div>
+
+    <div class="vehicle">
+        <div class="icon">🚐</div>
+        <h3>Toyota Innova</h3>
+        <p>Type: SUV</p>
+        <p>Number: KA04GH3456</p>
+        <p>Rent: ₹3500/day</p>
+        <button onclick="bookVehicle('Toyota Innova',3500)">Book Now</button>
+    </div>
+
+</div>
+
+<script>
+    function bookVehicle(name, price) {
+        window.location.href =
+            "booking.html?vehicle=" + encodeURIComponent(name) +
+            "&price=" + price;
+    }
+</script>
+
+</body>
+</html>

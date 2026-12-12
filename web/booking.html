@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Vehicle - DriveEasy Rentals</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        header {
+            background: #123456;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .booking-box {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+
+        h2 {
+            color: #123456;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #123456;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #2465a0;
+        }
+
+        #total {
+            color: green;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>DriveEasy Rentals</h1>
+</header>
+
+<div class="booking-box">
+
+    <h2>Vehicle Booking Form</h2>
+
+    <form id="bookingForm">
+
+        <label>Customer Name</label>
+        <input type="text" id="customerName" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Selected Vehicle</label>
+        <input type="text" id="vehicle" readonly>
+
+        <label>Rent Per Day (₹)</label>
+        <input type="number" id="price" readonly>
+
+        <label>Number of Rental Days</label>
+        <input type="number" id="days" min="1" required>
+
+        <div id="total">Total Amount: ₹0</div>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const vehicle = params.get("vehicle") || "";
+    const price = Number(params.get("price")) || 0;
+
+    document.getElementById("vehicle").value = vehicle;
+    document.getElementById("price").value = price;
+
+    document.getElementById("days").addEventListener("input", function () {
+        const days = Number(this.value);
+        const total = days > 0 ? price * days : 0;
+
+        document.getElementById("total").innerText =
+            "Total Amount: ₹" + total;
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("customerName").value;
+        const phone = document.getElementById("phone").value;
+        const days = Number(document.getElementById("days").value);
+        const total = price * days;
+
+        if (!vehicle || !price || days < 1) {
+            alert("Please select a valid vehicle and rental duration.");
+            return;
+        }
+
+        alert(
+            "Booking Details\n\n" +
+            "Customer: " + name +
+            "\nPhone: " + phone +
+            "\nVehicle: " + vehicle +
+            "\nDays: " + days +
+            "\nTotal Amount: ₹" + total +
+            "\n\nBooking submitted!"
+        );
+    });
+</script>
+
+</body>
+</html>

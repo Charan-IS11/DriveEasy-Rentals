@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Vehicles - DriveEasy Rentals</title><style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+    }
+
+    header {
+        background: #123456;
+        color: white;
+        padding: 22px 40px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    header a {
+        color: white;
+        text-decoration: none;
+    }
+
+    h2 {
+        text-align: center;
+        color: #123456;
+        margin: 35px;
+    }
+
+    .container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .vehicle {
+        background: white;
+        width: 260px;
+        padding: 25px;
+        text-align: center;
+        border-radius: 10px;
+        box-shadow: 0 3px 12px #ccc;
+    }
+
+    .icon {
+        font-size: 65px;
+        margin-bottom: 15px;
+    }
+
+    .vehicle h3 {
+        color: #123456;
+        margin-bottom: 12px;
+    }
+
+    .vehicle p {
+        margin: 10px;
+    }
+
+    button {
+        background: #123456;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 12px;
+    }
+
+    button:hover {
+        background: #2465a0;
+    }
+
+    #message {
+        text-align: center;
+        margin: 20px;
+    }
+</style>
+
+</head><body><header>
+    <h2 style="color:white; margin:0;">DriveEasy Rentals</h2>
+    <a href="index.html">Home</a>
+</header><h2>Our Available Vehicles</h2><p id="message">Loading vehicles...</p><div class="container" id="vehicleContainer"></div><script>
+
+async function loadVehicles() {
+
+    const container = document.getElementById("vehicleContainer");
+    const message = document.getElementById("message");
+
+    try {
+
+        const response = await fetch("VehicleServlet");
+
+        if (!response.ok) {
+            throw new Error("Unable to load vehicles");
+        }
+
+        const vehicles = await response.json();
+
+        container.innerHTML = "";
+        message.textContent = "";
+
+        if (vehicles.length === 0) {
+            message.textContent = "No vehicles available.";
+            return;
+        }
+
+        vehicles.forEach(vehicle => {
+
+            const card = document.createElement("div");
+            card.className = "vehicle";
+
+            let icon = "🚗";
+
+            if (vehicle.type === "SUV") icon = "🚐";
+            else if (vehicle.type === "Sedan") icon = "🚘";
+            else if (vehicle.type === "Hatchback") icon = "🚙";
+
+            const iconDiv = document.createElement("div");
+            iconDiv.className = "icon";
+            iconDiv.textContent = icon;
+
+            const name = document.createElement("h3");
+            name.textContent = vehicle.name;
+
+            const type = document.createElement("p");
+            type.textContent = "Type: " + vehicle.type;
+
+            const number = document.createElement("p");
+            number.textContent = "Number: " + vehicle.number;
+
+            const price = document.createElement("p");
+            price.textContent = "Rent: ₹" + vehicle.price + "/day";
+
+            const availability = document.createElement("p");
+            availability.textContent = "Status: " + vehicle.availability;
+
+            card.append(iconDiv, name, type, number, price, availability);
+
+            if (vehicle.availability.toLowerCase() === "available") {
+
+                const button = document.createElement("button");
+                button.textContent = "Book Now";
+
+                button.onclick = function() {
+
+                    window.location.href =
+                        "booking.html?id=" + vehicle.id +
+                        "&vehicle=" + encodeURIComponent(vehicle.name) +
+                        "&price=" + vehicle.price;
+
+                };
+
+                card.appendChild(button);
+            }
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        message.textContent =
+            "Unable to load vehicles. Please try again.";
+
+        console.error(error);
+    }
+}
+
+loadVehicles();
+
+</script></body>
+</html>
